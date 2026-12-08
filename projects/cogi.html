@@ -16,7 +16,7 @@
 <header class="top" id="top">
   <div class="top__in">
     <a class="dp-back" href="../index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 7 7m-7-7 7-7"/></svg>유지환 포트폴리오</a>
-    <nav class="top__links"><a class="pill" href="https://cogi.r-e.kr/" target="_blank" rel="noopener">배포 사이트</a><a class="pill" href="https://github.com/Jihwan0210/COGI" target="_blank" rel="noopener">Repository</a><a class="pill" href="https://www.notion.so/42414da761898139b7f2e5ebc4caa4ae" target="_blank" rel="noopener">설계 문서</a></nav>
+    <nav class="top__links"><a class="pill" href="https://cogi.r-e.kr/" target="_blank" rel="noopener">배포 사이트</a><a class="pill" href="https://github.com/Jihwan0210/COGI" target="_blank" rel="noopener">Repository</a><a class="pill" href="https://www.notion.so/42414da761898139b7f2e5ebc4caa4ae" target="_blank" rel="noopener">Notion 설계 문서</a></nav>
   </div>
 </header>
 
@@ -25,7 +25,7 @@
   <section class="dp-hero">
     <p class="dp-kind rv">AI 코드 리뷰 구독 서비스, 4인 팀 프로젝트</p>
     <h1 class="rv">COGI</h1>
-    <p class="dp-lead rv">코드나 GitHub PR을 올리면 AI가 대신 리뷰하고, 반복해서 지적된 약점을 통계로 되돌려주는 구독형 서비스입니다. 제 몫은 <b>돈이 오가는 결제</b>와, 가입 전 체험을 열어두면서 <b>AI 호출 비용이 새지 않게 막는 부분</b>, 그리고 관리자 콘솔이었습니다.</p>
+    <p class="dp-lead rv">코드나 GitHub PR을 올리면 AI가 대신 리뷰하고, 반복해서 지적된 약점을 통계로 되돌려주는 구독형 서비스입니다.<br>제 몫은 <b>돈이 오가는 결제</b>와, 가입 전 체험을 열어두면서 <b>AI 호출 비용이 새지 않게 막는 부분</b>, 그리고 관리자 콘솔이었습니다.</p>
     <div class="dp-meta rv">
       <div class="m"><div class="k">맡은 일</div><div class="v">결제와 구독 / 비로그인 체험 / 관리자 콘솔</div></div>
       <div class="m"><div class="k">팀 구성</div><div class="v">4인 팀, 백엔드 API 서버</div></div>
@@ -102,7 +102,7 @@
       </ol>
       <div class="star star--2" style="margin-top:20px">
         <div class="star__i"><span class="k">해결</span><p>결제를 요청하기 전에 시도 기록을 DB에 남기고, <b>같은 달 결제는 같은 주문번호로만</b> 청구합니다. 결과를 모르면 토스에 물어본 뒤 확정하고, 카드 거절처럼 확실한 거절만 무료로 내립니다.</p></div>
-        <div class="star__i res"><span class="k">결과</span><p>즉시 실패나 재청구는 구독 강등과 중복 청구를 환불로 메워야 하지만, 조회 후 확정은 그 비용이 없습니다. 장애 상황 8가지, 응답 유실 100건 테스트에서 <b>중복 청구 0건</b>. 대신 결과를 모르는 건은 사람이 확인합니다.</p></div>
+        <div class="star__i res"><span class="k">결과</span><p>즉시 실패나 재청구는 구독 강등과 중복 청구를 환불로 메워야 하지만, 조회 후 확정은 그 비용이 없습니다. 장애 상황 8가지, 응답 유실 100건 테스트에서 <b>중복 청구 0건</b>.<br>대신 결과를 모르는 건은 사람이 확인합니다.</p></div>
       </div>
     </section>
 
@@ -121,7 +121,7 @@
       </ol>
       <div class="star star--2" style="margin-top:20px">
         <div class="star__i"><span class="k">해결</span><p>Redis 스크립트 하나로 <b>한도 확인과 횟수 올리기를 한 번에</b> 처리해 거절된 요청은 횟수를 안 먹습니다. AI가 실패하면 횟수를 돌려주되, 같은 24시간 안에서만 됩니다.</p></div>
-        <div class="star__i res"><span class="k">결과</span><p>DB로 옮겼으면 만료 기록 정리 작업이 생기지만, 쓰던 Redis에 스크립트만 얹어 운영 비용을 안 늘렸습니다. 거절된 요청은 횟수를 먹지 않아 <b>체험 3회가 보장</b>됩니다. 대신 Redis가 죽으면 체험이 막힙니다.</p></div>
+        <div class="star__i res"><span class="k">결과</span><p>DB로 옮겼으면 만료 기록 정리 작업이 생기지만, 쓰던 Redis에 스크립트만 얹어 운영 비용을 안 늘렸습니다. 거절된 요청은 횟수를 먹지 않아 <b>체험 3회가 보장</b>됩니다.<br>대신 Redis가 죽으면 체험이 막힙니다.</p></div>
       </div>
       <h3 class="sub">측정과 남은 한계</h3>
       <ul class="role-list">
@@ -147,7 +147,7 @@
       </ol>
       <div class="star star--2" style="margin-top:20px">
         <div class="star__i"><span class="k">해결</span><p>공지를 저장할 때 메일 작업도 <b>같은 트랜잭션으로 DB에 저장</b>합니다. 작업은 한 번에 한 작업자만 가져가고, 가져간 뒤 5분 안에 못 끝내면 다른 작업자가 다시 처리합니다.</p></div>
-        <div class="star__i res"><span class="k">결과</span><p>큐 서버였으면 컨테이너가 하나 더 늘지만, 쓰던 DB에 남겨 추가 비용 없이 <b>꺼져도 빠짐없이</b> 보냈습니다. 대신 공지 등록이 약 30ms에서 80ms로 느려졌고, 같은 메일이 두 번 갈 수는 있습니다.</p></div>
+        <div class="star__i res"><span class="k">결과</span><p>큐 서버였으면 컨테이너가 하나 더 늘지만, 쓰던 DB에 남겨 추가 비용 없이 <b>꺼져도 빠짐없이</b> 보냈습니다.<br>대신 공지 등록이 약 30ms에서 80ms로 느려졌고, 같은 메일이 두 번 갈 수는 있습니다.</p></div>
       </div>
       <h3 class="sub">측정</h3>
       <ul class="role-list">
@@ -172,6 +172,7 @@
       </div>
       <div class="dp-links">
         <a class="btn btn--p" href="https://github.com/Jihwan0210/COGI" target="_blank" rel="noopener">Repository 보기</a>
+        <a class="btn" href="https://www.notion.so/42414da761898139b7f2e5ebc4caa4ae" target="_blank" rel="noopener">Notion 설계 문서 보기</a>
       </div>
     </section>
   </div>
