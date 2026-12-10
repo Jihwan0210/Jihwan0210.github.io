@@ -27,7 +27,7 @@
     <h1 class="rv">COGI</h1>
     <p class="dp-lead rv">코드나 GitHub PR을 올리면 AI가 대신 리뷰하고, 반복해서 지적된 약점을 통계로 되돌려주는 구독형 서비스입니다.<br>제 몫은 <b>돈이 오가는 결제</b>와, 가입 전 체험을 열어두면서 <b>AI 호출 비용이 새지 않게 막는 부분</b>, 그리고 관리자 콘솔이었습니다.</p>
     <div class="dp-meta rv">
-      <div class="m"><div class="k">맡은 일</div><div class="v">결제와 구독 / 비로그인 체험 / 관리자 콘솔</div></div>
+      <div class="m"><div class="k">맡은 일</div><div class="v">결제와 구독 / 비로그인 AI 리뷰 / AI 사용량 관리 / 관리자 콘솔</div></div>
       <div class="m"><div class="k">팀 구성</div><div class="v">4인 팀, 백엔드 API 서버</div></div>
       <div class="m"><div class="k">기간</div><div class="v">2026.07 ~ 2026.08</div></div>
       <div class="m"><div class="k">주요 기술</div><div class="v">Spring Boot, MariaDB, Redis, Docker Compose</div></div>
@@ -62,7 +62,8 @@
       <ul class="role-list">
         <li><b>빌링키 정기결제</b> 자정 갱신 청구와 복구 배치, 플랜 전환, 해지 예약, 재개 API를 만들었습니다.</li>
         <li><b>결제 실패 처리</b> 응답이 안 오면 토스 조회로 승인 여부를 확정합니다. 장애 테스트 8종에서 중복 청구 0건이었습니다.</li>
-        <li><b>비로그인 체험</b> 가입하지 않아도 AI 리뷰를 써 볼 수 있게 열되, 하루 3회 제한을 Redis 스크립트로 한 번에 처리했습니다.</li>
+        <li><b>비로그인 체험</b> 가입하지 않아도 AI 리뷰를 써 볼 수 있게 열되, 하루 3회 제한을 Redis 스크립트로 한 번에 처리했습니다. Gemini를 먼저 부르고 실패하면 Groq로 넘어가며, 둘 다 실패하면 횟수를 돌려줍니다. 체험 결과는 가입하면 계정으로 옮깁니다.</li>
+        <li><b>AI 사용량 관리</b> 벤더별 토큰과 비용을 일, 주, 월 단위로 집계해 관리자 화면에 보여 주고, 예산의 90%를 넘으면 경고를 띄웠습니다.</li>
         <li><b>관리자 콘솔</b> 회원, 공지, 통계 API를 만들고, 긴급 공지 메일을 DB 큐에 저장해 재시작 후에도 발송되게 했습니다.</li>
         <li><b>배포</b> Docker Compose로 DB, Redis, 백엔드, 프론트를 구성하고 HTTPS를 적용했습니다.</li>
       </ul>
@@ -80,10 +81,10 @@
       <p class="role-lead" style="margin-top:20px">실제 코드가 기능별로 나뉘어 있는 패키지 구조입니다. 색이 들어간 줄이 제가 맡은 부분입니다.</p>
       <div class="tree"><span class="d">src/main/java/idu/sba/backend</span>
 ├─ auth      <span class="cmt"># 로그인, 소셜 로그인</span>
-├─ <span class="me">guest</span>     <span class="cmt"># 비로그인 체험, 횟수 제한</span>
+├─ <span class="me">guest</span>     <span class="cmt"># 비로그인 AI 리뷰, 횟수 제한</span>
 ├─ <span class="me">payment</span>   <span class="cmt"># 구독, 결제, 자동 결제</span>
 ├─ review    <span class="cmt"># AI 코드 리뷰, 사용량 기록</span>
-├─ <span class="me">admin</span>     <span class="cmt"># 관리자 회원, 공지, 통계</span>
+├─ <span class="me">admin</span>     <span class="cmt"># 관리자 회원, 공지, AI 사용량</span>
 └─ global    <span class="cmt"># 공통 설정, 예외 처리</span></div>
     </section>
 

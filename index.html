@@ -72,13 +72,15 @@
           <div class="wcard__top"><h3>COGI</h3><span class="wcard__kind">AI 코드 리뷰 구독 서비스, 4인 팀, 2026.07~08</span></div>
           <p class="wcard__sum">GitHub Pull Request를 AI로 리뷰하고 팀과 개인의 약점 패턴을 통계로 보여 주는 <b>구독형 서비스</b>입니다.</p>
           <div class="wcard__rf">
-            <div class="rf"><span class="lb">맡은 일</span><span class="v">결제와 구독 / 비로그인 체험 / 관리자</span></div>
+            <div class="rf"><span class="lb">맡은 일</span><span class="v">결제와 구독 / 비로그인 AI 리뷰 / AI 사용량 관리 / 관리자</span></div>
             <div class="rf"><span class="lb">흐름</span><span class="v flow">결제 시도를 DB에 기록, 토스에 청구, 결과를 모르면 조회로 확정, 확실한 거절만 무료 전환</span></div>
           </div>
           <ul class="wcard__pts">
             <li>TossPayments 빌링키 <b>정기결제</b>를 만들었습니다. 자정 갱신 청구와 복구 배치, 플랜 전환, 해지 예약, 재개 API입니다.</li>
             <li>결제 응답이 안 오면 토스 조회로 승인 여부를 확정해, 장애 테스트 8종에서 <b>중복 청구 0건</b>을 확인했습니다.</li>
+            <li>가입 없이 써 보는 AI 리뷰에서 <b>Gemini가 실패하면 Groq로 넘어가게</b> 했고, 체험 결과는 가입하면 계정으로 옮깁니다.</li>
             <li>비로그인 체험 횟수 제한을 Redis 스크립트로 한 번에 처리해, <b>동시 요청 40건에도 체험 3회 한도</b>를 지켰습니다.</li>
+            <li>관리자 화면에 벤더별 토큰과 비용을 일, 주, 월 단위로 집계하고, <b>예산의 90%</b>를 넘으면 경고를 띄웠습니다.</li>
             <li>긴급 공지 메일을 DB 큐에 저장해 <b>서버 재시작 후에도</b> 발송되게 했습니다.</li>
             <li>Docker Compose로 DB, Redis, 백엔드, 프론트를 구성하고 HTTPS를 적용했습니다.</li>
           </ul>
@@ -103,14 +105,14 @@
             <div class="rf"><span class="lb">흐름</span><span class="v flow">문서 사진, JWT 검증, AI 분석, 정해진 형식으로 정리, 앱 전달</span></div>
           </div>
           <ul class="wcard__pts">
-            <li>형태가 매번 달라지는 AI 응답을 <b>요약, 위험도, 핵심 카드, 할 일</b> 네 부분의 고정 규격으로 정리해 앱에 내려보냅니다.</li>
+            <li>문서 사진을 Gemini로 분석하고, 형태가 매번 달라지는 AI 응답을 <b>요약, 위험도, 핵심 카드, 할 일</b> 네 부분의 고정 규격으로 정리해 앱에 내려보냅니다.</li>
             <li>분석 결과를 바탕으로 기관에 보낼 <b>답장 초안</b>을 만드는 API를 구현했습니다.</li>
             <li>쿠키를 다루지 않는 Flutter 앱에 맞춰 <b>JWT 인증</b>을 적용하고, 예외 처리와 실패 응답을 공통 계층으로 묶었습니다.</li>
-            <li>사용자당 <b>분당 20회</b> 요청 제한으로 외부 AI 호출 남용을 막았습니다.</li>
+            <li>사용자당 <b>분당 20회</b> 요청 제한으로 외부 AI 호출 남용을 막고, 429가 오면 한 번 기다렸다 다시 보냅니다.</li>
             <li>인증, 분석, 답장 초안 기능에 <b>테스트 케이스 40개</b>를 작성했습니다.</li>
             <li>API 서버를 Railway에 배포하고 push하면 자동 배포되게 했습니다. DB는 Supabase PostgreSQL입니다.</li>
           </ul>
-          <div class="wcard__tags"><span class="tag tag--a">Java</span><span class="tag tag--a">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">JUnit</span></div>
+          <div class="wcard__tags"><span class="tag tag--a">Java</span><span class="tag tag--a">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span><span class="tag">Gemini API</span><span class="tag">JUnit</span></div>
         </div>
         <div class="wcard__aside">
           <div class="wcard__thumb empty" data-slot="images/ilgo.png">
@@ -127,7 +129,7 @@
           <div class="wcard__top"><h3>PotatoChip</h3><span class="wcard__kind">못난이 농작물 마켓플레이스, 5인 팀 팀장, 2026.05~06</span></div>
           <p class="wcard__sum">상품성이 낮다는 이유로 버려지는 농작물을 판매자와 구매자가 직접 거래하는 서비스입니다. 5인 팀의 팀장이자 <b>상품 도메인 담당</b>이었습니다.</p>
           <div class="wcard__rf">
-            <div class="rf"><span class="lb">맡은 일</span><span class="v">상품과 재고 / 장바구니 / 배포</span></div>
+            <div class="rf"><span class="lb">맡은 일</span><span class="v">상품과 재고 / AI 상품 등록 / 장바구니 / 배포</span></div>
             <div class="rf"><span class="lb">흐름</span><span class="v flow">조건부 UPDATE로 재고 차감, 랭킹은 1분 주기로 분리, 현재가 계산 하나로 통일</span></div>
           </div>
           <ul class="wcard__pts">
@@ -138,7 +140,7 @@
             <li>할인 기간이 반영된 현재가 계산을 하나로 통일해 <b>끝난 할인가로 팔리는 것</b>을 막았습니다.</li>
             <li>파일 저장을 로컬과 S3로 분리하고, <b>GitHub Actions CI/CD</b>로 EC2에 배포하며 실패하면 자동으로 되돌립니다.</li>
           </ul>
-          <div class="wcard__tags"><span class="tag tag--a">Java</span><span class="tag tag--a">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">MariaDB</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">nginx</span></div>
+          <div class="wcard__tags"><span class="tag tag--a">Java</span><span class="tag tag--a">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Data JPA</span><span class="tag">Spring AI</span><span class="tag">MariaDB</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">AWS EC2</span><span class="tag">S3</span><span class="tag">nginx</span></div>
         </div>
         <div class="wcard__aside">
           <div class="wcard__thumb empty" data-slot="images/potatochip.png">
@@ -243,6 +245,14 @@
         <div class="sk"><div class="n">GitHub Actions(CI/CD)</div></div>
         <div class="sk"><div class="n">nginx</div></div>
         <div class="sk"><div class="n">Linux</div></div>
+      </div>
+    </div>
+    <div class="sk-group rv">
+      <div class="g">AI</div>
+      <div class="sk-rows">
+        <div class="sk"><div class="n">Spring AI</div></div>
+        <div class="sk"><div class="n">Claude API</div></div>
+        <div class="sk"><div class="n">Gemini API</div></div>
       </div>
     </div>
     <div class="sk-group rv">
